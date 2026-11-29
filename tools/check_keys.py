@@ -7,6 +7,7 @@ keydump.tsv comes from a client with the whole pack (tools/boot_check.py client 
 - list every registered key except JEI's (JEI's keys work only in its own screens and stay as JEI ships them), so a
   mod update with new defaults cannot move a key, and a new mod's keys get a place in the layout;
 - list no key the game does not register (a removed or renamed mod);
+- be what a fresh instance actually holds (a misspelled key or modifier, or Default Options not applying the file);
 - give no two actions the same key and modifier where both can fire at once, except the groups in SHARED below,
   each of which is one meaning in different situations. NeoForge fires every binding on a pressed key whose context
   is active, so such a pair acts together. A binding whose context is a screen (GUI) only fires there.
@@ -55,7 +56,7 @@ def main(dump_path, layout_path):
     dump = {}
     for line in open(dump_path, encoding="utf-8"):
         f = line.rstrip("\n").split("\t")
-        dump[f[0]] = {"context_class": f[4], "context": f[5]}
+        dump[f[0]] = {"context_class": f[4], "context": f[5], "current": (f[6], f[7])}
     layout = {}
     for n, line in enumerate(open(layout_path, encoding="utf-8"), 1):
         line = line.rstrip("\n")
@@ -73,6 +74,12 @@ def main(dump_path, layout_path):
     for name in sorted(layout):
         if name not in dump:
             errors.append(f"not registered by any mod in the pack: {name}")
+    for name in sorted(set(layout) & set(dump)):
+        # A fresh instance must hold exactly the layout: catches misspelled keys or modifiers and Default Options
+        # not applying the file.
+        if dump[name]["current"] != layout[name]:
+            errors.append(f"{name}: the game has {':'.join(dump[name]['current'])}, the layout says "
+                          f"{':'.join(layout[name])}")
     groups = collections.defaultdict(set)
     for name, binding in layout.items():
         info = dump.get(name)
