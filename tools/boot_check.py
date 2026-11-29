@@ -351,6 +351,8 @@ def build_keydump(main_dir, jar):
     src = os.path.join(ROOT, "tools", "keydump")
     libs = [os.path.join(d, f) for d, _, files in os.walk(os.path.join(main_dir, "libraries")) for f in files
             if f.endswith(".jar")]
+    # NeoForge's patched client classes (KeyMapping with conflict contexts) must come before Minecraft's own jars.
+    libs.sort(key=lambda j: not os.path.basename(j).startswith("neoforge-"))
     javac = os.path.join(os.path.dirname(java()), "javac")
     classes = os.path.join(os.path.dirname(jar), "..", "keydump-classes")
     run([javac, "-nowarn", "--release", "21", "-cp", os.pathsep.join(libs), "-d", classes,
