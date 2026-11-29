@@ -126,12 +126,27 @@ def install_pack(dest, side, cache):
     return mods
 
 
+# A download stage (portablemc, packwiz-installer) can stall on a connection that never answers; without a limit the
+# CI job waits out its whole timeout and leaves no log. Each stage gets RUN_TIMEOUT seconds and, as a stall is a
+# network fault, one more attempt (both stages resume what they already downloaded).
+RUN_TIMEOUT = 600
+
+
 def run(argv, cwd, what):
-    p = subprocess.run(argv, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    if p.returncode != 0:
-        print(p.stdout[-4000:])
-        sys.exit(f"{what}: exit code {p.returncode}")
-    return p.stdout
+    for attempt in range(2):
+        try:
+            p = subprocess.run(argv, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                               timeout=RUN_TIMEOUT)
+        except subprocess.TimeoutExpired as e:
+            out = e.output.decode(errors="replace") if isinstance(e.output, bytes) else (e.output or "")
+            print(out[-4000:])
+            print(f"{what}: no exit after {RUN_TIMEOUT} s (attempt {attempt + 1} of 2)", flush=True)
+            continue
+        if p.returncode != 0:
+            print(p.stdout[-4000:])
+            sys.exit(f"{what}: exit code {p.returncode}")
+        return p.stdout
+    sys.exit(f"{what}: stalled twice")
 
 
 def fresh(dest):
