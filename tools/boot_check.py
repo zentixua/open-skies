@@ -21,7 +21,9 @@ machine, use --wrap with xvfb-run (as CI does) or any other wrapper (`{cmdq}` pa
 The client should not open an audio device (CI has none).
 
 A loading crash (a mod rejects NeoForge or another mod, "Mod loading has failed", a RegisterEvent error) exits
-with code 1 and prints the log tail and crash report at the end. Requirements: Java 21 (JAVA_HOME or java in PATH);
+with code 1 and prints the log tail and crash report at the end. With --keys, the client also loads the check-only mod
+tools/keydump (compiled here against the client's libraries), which lists every registered key, and
+tools/check_keys.py compares that list with the pack's key layout. Requirements: Java 21 JDK (JAVA_HOME or java in PATH);
 for the client, portablemc 5 (PORTABLEMC or portablemc in PATH).
 """
 import argparse
@@ -38,6 +40,7 @@ import threading
 import time
 import tomllib
 import urllib.request
+import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACK = os.path.join(ROOT, "pack")
@@ -258,6 +261,8 @@ def client(a):
     base = [pmc, "--main-dir", main_dir, "--output", "machine", "start", "--jvm", java(), f"neoforge::{neo}"]
     run(base[:5] + ["start", "--dry"] + base[6:], dest, "portablemc: Minecraft and NeoForge")
     install_pack(dest, "client", a.cache)
+    if a.keys:
+        build_keydump(main_dir, os.path.join(dest, "mods", "keydump.jar"))
     # Skip the welcome screen (otherwise Quick Play waits behind it forever) and pausing when the window loses focus.
     options = "onboardAccessibility:false\npauseOnLostFocus:false\nsoundCategory_master:0.0\n"
     if a.server:
@@ -332,6 +337,29 @@ def client(a):
         if server_proc:
             stop_server(server_proc, srv, server_log, a.timeout)
     print(f"client: {a.stay} s {where} without crashing")
+    if a.keys:
+        dump = os.path.join(dest, "keydump.tsv")
+        if not os.path.exists(dump):
+            sys.exit("client did not write keydump.tsv (tools/keydump)")
+        layout = os.path.join(PACK, "config", "defaultoptions", "keybindings.txt")
+        if subprocess.run([sys.executable, os.path.join(ROOT, "tools", "check_keys.py"), dump, layout]).returncode:
+            sys.exit("key layout check failed")
+
+
+def build_keydump(main_dir, jar):
+    """Compile tools/keydump against the client's Minecraft and NeoForge libraries into a check-only mod jar."""
+    src = os.path.join(ROOT, "tools", "keydump")
+    libs = [os.path.join(d, f) for d, _, files in os.walk(os.path.join(main_dir, "libraries")) for f in files
+            if f.endswith(".jar")]
+    javac = os.path.join(os.path.dirname(java()), "javac")
+    classes = os.path.join(os.path.dirname(jar), "..", "keydump-classes")
+    run([javac, "-nowarn", "--release", "21", "-cp", os.pathsep.join(libs), "-d", classes,
+         os.path.join(src, "keydump", "KeyDump.java")], src, "javac: key dump mod")
+    with zipfile.ZipFile(jar, "w") as z:
+        z.write(os.path.join(src, "META-INF", "neoforge.mods.toml"), "META-INF/neoforge.mods.toml")
+        for d, _, files in os.walk(classes):
+            for f in files:
+                z.write(os.path.join(d, f), os.path.relpath(os.path.join(d, f), classes))
 
 
 def drop_lod(dest):
@@ -361,6 +389,9 @@ def main():
     c.add_argument("--server-memory", default="3G", help="server -Xmx with --server")
     c.add_argument("--user", default="BootCheck")
     c.add_argument("--stay", type=int, default=30, help="seconds in the world after joining")
+    c.add_argument("--keys", action="store_true",
+                   help="also check the key layout: tools/keydump lists every registered key, tools/check_keys.py "
+                        "compares it with pack/config/defaultoptions/keybindings.txt")
     c.add_argument("--wrap", help="launch wrapper: {cmd} is the command, {cmdq} is the same command as one argument")
     a = ap.parse_args()
     a.cache = os.path.abspath(a.cache)

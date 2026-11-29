@@ -6,7 +6,7 @@ hash = "43c766c084c6919984fbc5975c47e8565297781dd7f661503f59829cd3fc00fb"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "192661773efa274a00775ffb0601526e665c11a5c2f90d4988193c6fd4257a78"
+hash = "0cf81027505051061ea82253827dfc0fd3c53f8342d4f0f9af1f1c2c5422e683"
 
 [[files]]
 file = "config/entityculling.json"

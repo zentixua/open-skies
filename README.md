@@ -137,7 +137,7 @@ Client-only mods are skipped on the server. Server notes:
 ## Keys
 
 The pack moves mods' default keys so that no two actions collide. A few to know: **N** projectile camera and **,**
-targeting map (Incoming), **M** world map, **K** / **O** shaders, **'** claims, **Caps Lock** push to talk. Full list:
+targeting map (Incoming), **M** world map, **B** backpack, **K** / **O** shaders, **'** claims, **Caps Lock** push to talk. Full list:
 [docs/keys.md](docs/keys.md).
 
 ## What's inside

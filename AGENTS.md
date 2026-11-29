@@ -19,6 +19,7 @@ tools/check_sources.py   ← every file is on the Modrinth CDN or an allowed sou
                            stay out; valid sides
 tools/check_loader.py    ← every mod (including nested jars) accepts the NeoForge version in pack.toml
 tools/boot_check.py      ← the pack boots from scratch: server to "Done", client into a world and onto the server
+tools/check_keys.py      ← the key layout covers every registered key, no two actions fire on one key (keydump/)
 tools/prism_instance.py  ← Prism instance that installs pack/ from main before every launch (Open-Skies.zip)
 tools/release_notes.py   ← release notes for the current version from CHANGELOG.md
 .github/workflows/build.yml ← CI on every PR and main push; a new version on main becomes release v<version>
@@ -49,9 +50,11 @@ latest release: packwiz-installer instances and servers read `pack/` from `main`
 - **Pins.** Create, Sable, Create Aeronautics and Immersive Aircraft are pinned to the versions Incoming is tested
   against; change them together with Incoming. Voxy is pinned (`packwiz pin voxy`): Roxy loads only
   `voxy-0.2.16-beta+1.21.11` (Modrinth version `H3w2nVdU`); update it only when Roxy announces another version.
-- **Keys.** `pack/config/defaultoptions/keybindings.txt` lists every key of every mod except JEI. A new mod's default
-  key that is taken moves to Alt + the same key, or is unbound when its action has a menu; docs/keys.md changes with
-  it.
+- **Keys.** `pack/config/defaultoptions/keybindings.txt` lists every key of every mod except JEI, by the rules in
+  docs/keys.md (of two actions on one key, the more frequent keeps it; the other moves to Alt + the same key, or is
+  unbound when its action has a menu); docs/keys.md changes with it. CI's client boot runs `tools/check_keys.py`
+  on the keys the game registers (`boot_check.py --keys`): a missing or stale line, or a new pair of actions on one
+  key, fails.
 - **Stores.** The pack is published on GitHub only. Uploading it to Modrinth or CurseForge needs the owner's word;
   [docs/store/README.md](docs/store/README.md) holds the kit and the license verdict per platform (Modrinth: once
   Incoming is public there; CurseForge: later, Voxy's permission does not meet its rules). Several mods allow only
