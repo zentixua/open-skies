@@ -8,7 +8,7 @@ project, uploading and publishing need the owner's word (AGENTS.md, "Stores"). U
 | Platform | Verdict | What has to happen first |
 |---|---|---|
 | GitHub | **live** | Releases with `.mrpack` and the Prism zip; this README and the images. |
-| Modrinth | **later, ready to upload** | 1. Incoming public on Modrinth, then `pack/mods/incoming.pw.toml` switched to its Modrinth file (a pack release). Until then the `.mrpack` links Incoming from GitHub, which Modrinth accepts only with a permission declaration ("Your project"). 2. The "Contains AI-generated content" disclosure set (rule 6.1). Store images are in-game frames only (rule 6.2, below). |
+| Modrinth | **later, ready to upload** | 1. Incoming public on Modrinth, then `pack/mods/incoming.pw.toml` switched to its Modrinth file (a pack release). Until then the `.mrpack` links Incoming from GitHub, which Modrinth accepts only with a permission declaration ("Your project"); the same for Almighty. 2. The "Contains AI-generated content" disclosure set (rule 6.1). Store images are in-game frames only (rule 6.2, below). |
 | CurseForge | **later** | Not reachable as the pack is today: Voxy (and so Roxy and LOD Server Support) cannot be in a CurseForge pack, Incoming is not on CurseForge, packs must be built with the CurseForge App, and some files are unverified there. |
 
 **Why Modrinth waits.** Modrinth reviews modpacks by hand. Since June 2026 a creator declares a permission for every
@@ -79,13 +79,14 @@ labels) are for GitHub only. How each image was made:
 
 ## License pass (26.11.2026)
 
-All 98 files (95 mods, 3 shaderpacks) were checked against the Modrinth API and their upstream licenses. A `.mrpack`
+All 99 files (96 mods, 3 shaderpacks) were checked against the Modrinth API and their upstream licenses. A `.mrpack`
 links files and bundles none, so Modrinth's question is whether each file may be linked; CurseForge's is whether each
 is on CurseForge with distribution allowed.
 
 | File | License | Modrinth | CurseForge | Source |
 |---|---|---|---|---|
 | Incoming 3.14.1 | GPL-3.0-only (the owner's mod) | after Incoming is on Modrinth, or declared "Your project" | no: not on CurseForge | [releases](https://github.com/zentixua/incoming/releases) |
+| Almighty 1.0.0 (server only) | GPL-3.0-only (the owner's mod) | after Almighty is on Modrinth, or declared "Your project" | no: not on CurseForge | [releases](https://github.com/zentixua/almighty/releases) |
 | Voxy 0.2.16-beta+1.21.11 | All Rights Reserved; modpacks allowed "as long as you link the mod back to this page and the version used is avaible on this modrinth mod page. (i.e. please do not use or include unofficial backports or versions)". The pack links that official file unmodified; Roxy runs it on 1.21.1, which a moderator may ask about | yes (Modrinth CDN, credited) | no: link-back condition, no CurseForge page | [modrinth.com/mod/voxy](https://modrinth.com/mod/voxy) |
 | Roxy, LOD Server Support | MIT | yes | no Voxy, no use (LOD Server Support's 1.21.1 file there unverified) | [Roxy](https://modrinth.com/mod/roxy), [LSS](https://modrinth.com/mod/lod-server-support) |
 | Create Aeronautics (bundled) 1.3.2 | code MIT, assets All Rights Reserved | yes (Modrinth CDN) | unverified: a CurseForge project exists, this file not confirmed | [source](https://github.com/Creators-of-Aeronautics/Simulated-Project) |
