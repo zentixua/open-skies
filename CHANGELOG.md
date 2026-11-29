@@ -3,6 +3,19 @@
 Each released version of Open Skies. A new `version` in `pack/pack.toml` needs its section here; CI builds the
 GitHub release notes from it (`tools/release_notes.py`).
 
+## 1.0.3
+
+- Every mod updated to its latest version for Minecraft 1.21.1, NeoForge 21.1.268.
+- Create Aeronautics 1.3.3: swivel bearings keep their constraint on reload, Honey Glue no longer lags explosions,
+  server-side checks on several packets; its hot air is not drawn while a shaderpack is on.
+- Create Propulsion 2.0: RCS thrusters, Lidar, Vector Core, Hush Kit, new plumes. Back up your world first: placed
+  Tilt Adapters and Advanced Tilt Adapters stay but no longer work, Wings and Tempered Wings are no longer crafted
+  (Copycat Wings replace them), and ComputerCraft thruster methods changed.
+- Create: Connected 1.3.4, LOD Server Support 0.24.0, Roxy 0.4.2.1, ModernFix 5.28.0,
+  Sophisticated Storage and Core, JEI, GeckoLib, Controlling, CreativeCore, Burnt, MakeUp Ultra Fast 9.6b.
+- Sodium, Sodium Extra and Reese's Sodium Options stay on their latest releases: their newer builds are betas that
+  Iris does not support yet.
+
 ## 1.0.2
 
 - Incoming 3.14.1: smoother after a nuke, no dark "mountains" in the dust haze, no freezes while Flashback records,
