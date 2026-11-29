@@ -47,6 +47,14 @@ pack's settings keep Incoming's trails, debris and sounds intact with the cullin
 
 ![A cruise missile salvo hits a village at dusk: fireball, black smoke and the dust wave on the hillside](docs/media/gallery/strike.jpg)
 
+### A game master for your server with Almighty
+
+[Almighty](https://github.com/zentixua/almighty) lets an AI agent you already use, such as Claude Code, Codex or the
+ChatGPT desktop app, act as game master on an Open Skies server. It sees the world, talks to players, builds with
+undo, runs events and plays alongside you with its own bot players, who can fly Immersive Aircraft planes. Players ask it in chat with `/gm <text>`. A player's request runs with that player's own
+rights, it respects Open Parties and Claims, and every block it changes can be put back. It runs on the server only:
+players install nothing, and the server owner decides how much it may do ([setup](#servers)).
+
 ### Build with Create
 
 [Create](https://modrinth.com/mod/create) 6 with Propulsion, Aeroworks and Tweaked Controllers for flying machines,
@@ -133,6 +141,13 @@ Client-only mods are skipped on the server. Server notes:
   less lag on first exploration. [LOD Server Support](https://modrinth.com/mod/lod-server-support) then sends distant
   terrain to players' Voxy and maps.
 - **Performance:** [spark](https://spark.lucko.me/) (`/spark tps`, `/spark profiler`).
+- **Game master:** Almighty starts with the server and its console says where to connect. Tell your agent app, on
+  the server machine, "connect to my Minecraft server at http://127.0.0.1:25650/mcp"; it opens a sign-in page with a
+  four-digit code, and you type `/almighty approve <code>` in game as a level-4 operator (or in the console). On a new
+  server this one command makes you its owner. A fresh server lets friends talk to the game master within their own
+  rights; set who may do what in `config/almighty/policy.toml` before opening it to strangers. A server on a VPS or a
+  hosting panel: [Almighty's hosting guide](https://github.com/zentixua/almighty/blob/main/docs/guide/hosting.md);
+  everything else: [Almighty's guide](https://github.com/zentixua/almighty/blob/main/docs/guide/README.md).
 
 ## Keys
 
@@ -142,11 +157,11 @@ targeting map (Incoming), **M** world map, **K** / **O** shaders, **'** claims, 
 
 ## What's inside
 
-95 mods, each with one job:
+96 mods, each with one job:
 
 | role | mods |
 |---|---|
-| core | [Create](https://modrinth.com/mod/create) 6.0.10, [Sable](https://modrinth.com/mod/sable) and [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) (pinned: Incoming is tested against them), [Incoming](https://github.com/zentixua/incoming) (GitHub release jar) |
+| core | [Create](https://modrinth.com/mod/create) 6.0.10, [Sable](https://modrinth.com/mod/sable) and [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) (pinned: Incoming is tested against them), [Incoming](https://github.com/zentixua/incoming) (GitHub release jar), [Almighty](https://github.com/zentixua/almighty) (AI game master, server only, GitHub release jar) |
 | Create | Propulsion: Simulated, Aeroworks, Tweaked Controllers, Create Big Cannons (+ Ritchie's Projectile Library), Create: Connected, Create Deco, Diesel Generators, Aeronautics Hot Air Fix |
 | aircraft and weapons | Immersive Aircraft, Man of Many Planes, Vic's Point Blank (+ GeckoLib), Point Blank Aeronautics compat, Do a Barrel Roll (banking elytra flight, + Forgified Fabric API) |
 | exploration | YUNG's Better Dungeons, Mineshafts, Strongholds, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses and End Island, YUNG's Bridges and Extras (+ YUNG's API); Towns and Towers (+ Cristel Lib). Vanilla terrain: worlds stay cheap to generate and Voxy shows them right |
@@ -165,6 +180,10 @@ terrain overhauls (cost and Voxy), a second mod for a role already filled.
 **Is it free?** Yes. Open Skies is not monetised.
 
 **Forge or Fabric?** NeoForge 1.21.1 only.
+
+**Does the game master work in singleplayer?** Almighty is installed on servers only. To try it in a singleplayer or
+LAN world, put its NeoForge 1.21.1 jar from [Almighty's releases](https://github.com/zentixua/almighty/releases/latest)
+into the instance's `mods` folder and set `bridge.integrated = true` in `config/almighty-common.toml`.
 
 **Can I add my own mods?** Yes, to your own instance. The auto-updating instance replaces only the pack's own files.
 

@@ -47,6 +47,11 @@ Survival or creative; singleplayer, LAN or a dedicated server. Open Parties and 
 Incoming's world rules switch block damage and fires on or off and cap strikes per player. Server setup:
 [the pack's README](https://github.com/zentixua/open-skies#servers).
 
+On a server, [Almighty](https://github.com/zentixua/almighty) lets an AI agent you already use (Claude Code, Codex,
+the ChatGPT desktop app) act as game master: it sees the world, talks to players, builds with undo and plays alongside
+you with its own bots. Players ask it with `/gm <text>`, each request runs with that player's own rights, and players
+install nothing.
+
 ## Requirements
 
 **Minecraft 1.21.1 · NeoForge · Java 21.** Give the game 6 GB of memory; 16 GB of system RAM and a GPU with OpenGL

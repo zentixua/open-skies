@@ -46,8 +46,8 @@ latest release: packwiz-installer instances and servers read `pack/` from `main`
   packwiz writes `side = "both"` for Modrinth shaderpacks; set `"client"`.
 - **Versions.** Every change to `pack/` bumps `version` in `pack.toml` (semver: patch for fixes and updates, minor for
   added or removed mods) and adds its `CHANGELOG.md` section in the same PR. Merging it releases `v<version>`.
-- **Pins.** Create, Sable, Create Aeronautics and Immersive Aircraft are pinned to the versions Incoming is tested
-  against; change them together with Incoming. Voxy is pinned (`packwiz pin voxy`): Roxy loads only
+- **Pins.** Create, Sable, Create Aeronautics and Immersive Aircraft are pinned to the versions Incoming and Almighty
+  are tested against; change them together with both mods. Voxy is pinned (`packwiz pin voxy`): Roxy loads only
   `voxy-0.2.16-beta+1.21.11` (Modrinth version `H3w2nVdU`); update it only when Roxy announces another version.
 - **Keys.** `pack/config/defaultoptions/keybindings.txt` lists every key of every mod except JEI. A new mod's default
   key that is taken moves to Alt + the same key, or is unbound when its action has a menu; docs/keys.md changes with

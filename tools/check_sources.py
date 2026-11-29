@@ -25,6 +25,9 @@ MRPACK_HOSTS = {"cdn.modrinth.com", "github.com", "raw.githubusercontent.com", "
 ALLOWED = [
     (r"https://github\.com/zentixua/incoming/releases/download/v[^/]+/incoming-[^/]+\.jar", "GPL-3.0-only",
      "Incoming, this pack's own mod: the official GitHub release jar (not on Modrinth yet; a .mrpack may link github.com)"),
+    (r"https://github\.com/zentixua/almighty/releases/download/v[^/]+/almighty-[^/]+\+1\.21\.1-neoforge\.jar",
+     "GPL-3.0-only",
+     "Almighty, this pack's AI game master (server only): the official GitHub release jar for NeoForge 1.21.1"),
 ]
 # Modrinth project id: (name, reason it stays out).
 EXCLUDED = {
