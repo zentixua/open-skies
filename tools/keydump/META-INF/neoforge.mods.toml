@@ -1,0 +1,8 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "keydump"
+version = "1.0"
+displayName = "Open Skies key dump (check only)"

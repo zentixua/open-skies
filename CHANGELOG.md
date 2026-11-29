@@ -3,6 +3,13 @@
 Each released version of Open Skies. A new `version` in `pack/pack.toml` needs its section here; CI builds the
 GitHub release notes from it (`tools/release_notes.py`).
 
+## 1.0.4
+
+- B opens the backpack (Sophisticated Backpacks' own key); Point Blank's fire mode moves to Alt+B.
+- Every key in the layout is checked against the keys the game registers: none missing, no two actions on one key.
+- Keys you already have stay as they are. For the pack's layout: Options → Controls → Key Binds → Reset Keys (this
+  also resets your own changes).
+
 ## 1.0.3
 
 - Every mod updated to its latest version for Minecraft 1.21.1, NeoForge 21.1.268.

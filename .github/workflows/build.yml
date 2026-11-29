@@ -134,9 +134,9 @@ jobs:
         run: python3 tools/boot_check.py server run/boot/server
 
       # The world the server just created: the client opens it through Quick Play as singleplayer.
-      - name: Client enters the world
+      - name: Client enters the world, key layout
         run: |
-          python3 tools/boot_check.py client run/boot/client --world run/boot/server/world \
+          python3 tools/boot_check.py client run/boot/client --world run/boot/server/world --keys \
             --wrap 'xvfb-run -a -s "-screen 0 1280x720x24" {cmd}'
 
       # The same server again; the client joins over the network: server registries, the server mods' channels and
