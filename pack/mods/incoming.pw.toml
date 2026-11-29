@@ -1,8 +1,8 @@
 name = "Incoming"
-filename = "incoming-3.14.1.jar"
+filename = "incoming-3.14.2.jar"
 side = "both"
 
 [download]
-url = "https://github.com/zentixua/incoming/releases/download/v3.14.1/incoming-3.14.1.jar"
+url = "https://github.com/zentixua/incoming/releases/download/v3.14.2/incoming-3.14.2.jar"
 hash-format = "sha256"
-hash = "9adebe197897dee3c2ae847b2c08749cc87c61fb5e263fc1d5fd8e1a11f3e97c"
+hash = "aa6afb2642aa75c529b2684f75582949525225e675d918c6d496e74c7de27264"

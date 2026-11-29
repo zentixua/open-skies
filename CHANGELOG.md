@@ -3,6 +3,11 @@
 Each released version of Open Skies. A new `version` in `pack/pack.toml` needs its section here; CI builds the
 GitHub release notes from it (`tools/release_notes.py`).
 
+## 1.0.5
+
+- Incoming 3.14.2: no haze line at eye level after a nuke, the old dust cloud stays dense from inside, no mushroom
+  dust underground ([release notes](https://github.com/zentixua/incoming/releases/tag/v3.14.2)).
+
 ## 1.0.4
 
 - B opens the backpack (Sophisticated Backpacks' own key); Point Blank's fire mode moves to Alt+B.

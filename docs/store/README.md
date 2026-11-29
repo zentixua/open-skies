@@ -85,10 +85,10 @@ is on CurseForge with distribution allowed.
 
 | File | License | Modrinth | CurseForge | Source |
 |---|---|---|---|---|
-| Incoming 3.14.1 | GPL-3.0-only (the owner's mod) | after Incoming is on Modrinth, or declared "Your project" | no: not on CurseForge | [releases](https://github.com/zentixua/incoming/releases) |
+| Incoming 3.14.2 | GPL-3.0-only (the owner's mod) | after Incoming is on Modrinth, or declared "Your project" | no: not on CurseForge | [releases](https://github.com/zentixua/incoming/releases) |
 | Voxy 0.2.16-beta+1.21.11 | All Rights Reserved; modpacks allowed "as long as you link the mod back to this page and the version used is avaible on this modrinth mod page. (i.e. please do not use or include unofficial backports or versions)". The pack links that official file unmodified; Roxy runs it on 1.21.1, which a moderator may ask about | yes (Modrinth CDN, credited) | no: link-back condition, no CurseForge page | [modrinth.com/mod/voxy](https://modrinth.com/mod/voxy) |
 | Roxy, LOD Server Support | MIT | yes | no Voxy, no use (LOD Server Support's 1.21.1 file there unverified) | [Roxy](https://modrinth.com/mod/roxy), [LSS](https://modrinth.com/mod/lod-server-support) |
-| Create Aeronautics (bundled) 1.3.2 | code MIT, assets All Rights Reserved | yes (Modrinth CDN) | unverified: a CurseForge project exists, this file not confirmed | [source](https://github.com/Creators-of-Aeronautics/Simulated-Project) |
+| Create Aeronautics (bundled) 1.3.3 | code MIT, assets All Rights Reserved | yes (Modrinth CDN) | unverified: a CurseForge project exists, this file not confirmed | [source](https://github.com/Creators-of-Aeronautics/Simulated-Project) |
 | GraveStone × Sable patch 1.0.0 | MIT | yes | not on CurseForge: needs the approved list | [source](https://github.com/thallada/gravestone-sable-compat) |
 | Photon shader v1.4 | Photon License: no redistribution on paying platforms without permission, but "Redistribute Photon Shaders as part of a (commercial) Modpack" is allowed | yes (linked from its own Modrinth page) | yes (same clause) | [LICENSE](https://github.com/sixthsurge/photon/blob/main/LICENSE) |
 | Complementary Unbound r5.10 | Complementary agreement: modpacks through the platforms' own systems, unmodified, credited | yes (credited) | yes | [License.txt](https://github.com/ComplementaryDevelopment/ComplementaryReimagined/blob/main/License.txt) |
