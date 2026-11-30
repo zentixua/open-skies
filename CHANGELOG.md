@@ -3,6 +3,10 @@
 Each released version of Open Skies. A new `version` in `pack/pack.toml` needs its section here; CI builds the
 GitHub release notes from it (`tools/release_notes.py`).
 
+## 1.0.6
+
+- Sophisticated Core 1.5.44 and Sophisticated Storage 1.6.24.
+
 ## 1.0.5
 
 - Incoming 3.14.2: no haze line at eye level after a nuke, the old dust cloud stays dense from inside, no mushroom
