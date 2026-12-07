@@ -1,0 +1,13 @@
+name = "Limitless Chat"
+filename = "limitless-chat-neof+fabric+forge-1.1.0-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/VjiQy7TH/versions/hX26IxPa/limitless-chat-neof%2Bfabric%2Bforge-1.1.0-1.21.1.jar"
+hash-format = "sha512"
+hash = "c74a1f5b5c9ff7b297ee4424a2f1c73482ee27faafab61c6feb6e118536503c57220d0c4a6b5985d5c6ffaea9e6ca1636eb6bd7f53dc14307b143af75d73f48e"
+
+[update]
+[update.modrinth]
+mod-id = "VjiQy7TH"
+version = "hX26IxPa"

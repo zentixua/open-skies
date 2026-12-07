@@ -74,7 +74,8 @@ list shows four. Press **K** to turn shaders on or off and **O** to choose one.
 ### Play with friends
 
 Survival or creative; singleplayer, LAN or a dedicated server ([setup](#servers)). [Open Parties and Claims](https://modrinth.com/mod/open-parties-and-claims)
-protects builds and [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) is optional. Incoming's world
+protects builds and [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) is optional. Chat messages and
+commands are not cut at 256 characters ([Limitless Chat](https://modrinth.com/mod/limitless-chat)). Incoming's world
 rules switch block damage and fires on or off and cap strikes per player.
 
 ## Install
@@ -151,7 +152,7 @@ targeting map (Incoming), **M** world map, **B** backpack, **K** / **O** shaders
 | aircraft and weapons | Immersive Aircraft, Man of Many Planes, Vic's Point Blank (+ GeckoLib), Point Blank Aeronautics compat, Do a Barrel Roll (banking elytra flight, + Forgified Fabric API) |
 | exploration | YUNG's Better Dungeons, Mineshafts, Strongholds, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses and End Island, YUNG's Bridges and Extras (+ YUNG's API); Towns and Towers (+ Cristel Lib). Vanilla terrain: worlds stay cheap to generate and Voxy shows them right |
 | survival | Farmer's Delight and Create: Central Kitchen (+ Create: Dragons Plus), Sophisticated Backpacks and Storage (+ Sophisticated Core), Lootr (per-player chests), Comforts (sleeping bags and hammocks for long flights), AppleSkin, GraveStone (+ its Sable patch) |
-| multiplayer | Open Parties and Claims, Simple Voice Chat (optional), No Chat Reports, Chunky, spark |
+| multiplayer | Open Parties and Claims, Simple Voice Chat (optional), No Chat Reports, Limitless Chat (long chat messages and commands), Chunky, spark |
 | long-distance rendering | [Voxy](https://modrinth.com/mod/voxy) through [Roxy](https://modrinth.com/mod/roxy), LOD Server Support |
 | performance | Sodium, Sodium Extra, Reese's Sodium Options, Lithium, FerriteCore, ModernFix, ImmediatelyFast, Entity Culling, More Culling (+ Cloth Config), Dynamic FPS, Clumps |
 | look and sound | Iris (+ Colorwheel) and three shaderpacks, Euphoria Patches, Subtle Effects (+ Fzzy Config, Kotlin for Forge), Particle Rain, AmbientSounds (+ CreativeCore), Sound Physics Remastered, LambDynamicLights, Contraption Lights, Burnt (fire burns structures down), 3D Skin Layers, Not Enough Animations, Aeronautics Camera Sync |
