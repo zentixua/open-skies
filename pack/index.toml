@@ -17,6 +17,10 @@ file = "config/fml.toml"
 hash = "7e79c658ce584a820859031f4b2c728bc81253f529d6fb2829a71c26fd23199d"
 
 [[files]]
+file = "config/limitless-client.json"
+hash = "76eab168e2a75e75492339ad20403deeb881ca53053b3d37a64b6c40340de6f6"
+
+[[files]]
 file = "config/moreculling.toml"
 hash = "2704aa71d40b744fa4f4ac0bd37cbb787dbf50d8404015ac5ae331245f95afb9"
 
@@ -280,6 +284,11 @@ metafile = true
 [[files]]
 file = "mods/lambdynamiclights.pw.toml"
 hash = "ebf0dae777cc19c354a662dc8144009dff7269b2d05624b4591fcb7de56fc14e"
+metafile = true
+
+[[files]]
+file = "mods/limitless-chat.pw.toml"
+hash = "a184e27eaae284c203259af3f3e60075436792d6c60963ae1069d070b9667f72"
 metafile = true
 
 [[files]]

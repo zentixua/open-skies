@@ -60,6 +60,9 @@ Every other mod keeps its defaults. Each file in [pack/config](../pack/config) i
   chunks). Its particle culling would otherwise hide Incoming's debris, splashes and fragments beyond 80 blocks.
 - `sound_physics_remastered/sound_rates.properties`: `0` for every `incoming:` sound. Incoming models distance, air,
   terrain and echo for its own sounds; Sound Physics keeps everything else at its defaults.
+- `limitless-client.json`: Limitless Chat's defaults except `enable_read_more = false`. Its default folds every
+  incoming chat line longer than 256 characters into a "Read More" link that opens a book, which would hide long
+  messages from other players and mods behind a click.
 - `defaultoptions/keybindings.txt`: the pack's key layout ([Keys](keys.md)).
 
 ## Use it as a template
