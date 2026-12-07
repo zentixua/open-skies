@@ -5,8 +5,8 @@ GitHub release notes from it (`tools/release_notes.py`).
 
 ## 1.1.0
 
-- Limitless Chat: chat messages and commands are no longer cut at 256 characters. Commands (`/gm …` for a game master,
-  for example) take up to 32,500 characters, chat messages up to 500 (no limit for operators); a counter in the chat
+- Limitless Chat: chat messages and commands are no longer cut at 256 characters. Commands take up to 32,500 characters,
+  chat messages up to 500 (operators up to 32,500); a counter in the chat
   box shows the length. Long messages from others stay in the chat as they are, not folded into a book.
 
 ## 1.0.6
