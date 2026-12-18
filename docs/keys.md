@@ -32,5 +32,5 @@ controller). CI checks this on every change (`tools/check_keys.py`).
 | Shift, Num 0, Num 1 | details, settings and overlay of Jade |
 | Alt+C, Alt+Z, Alt+X | backpack: its inventory upgrades, toggle upgrades 1 and 2 (Sophisticated Backpacks) |
 | Caps Lock, Alt+V, Alt+M | push to talk, voice chat menu (mute, groups, settings inside), mute (Simple Voice Chat) |
-| ' | Open Parties and Claims menu |
+| ', Alt+G | Open Parties and Claims menu, its party screen (chat and members) |
 

@@ -3,6 +3,17 @@
 Each released version of Open Skies. A new `version` in `pack/pack.toml` needs its section here; CI builds the
 GitHub release notes from it (`tools/release_notes.py`).
 
+## 1.1.1
+
+- Incoming 3.15.2 ([release notes](https://github.com/zentixua/incoming/releases/tag/v3.15.2)).
+- Every other mod on its latest version for Minecraft 1.21.1, NeoForge 21.1.268 (the latest for 1.21.1).
+- Open Parties and Claims 0.34.1: a party screen with party chat and members, Alt+G (G stays Point Blank's interact).
+- Create: Propulsion 2.1, Sophisticated Backpacks, Storage and Core, Sound Physics Remastered, Simple Voice Chat,
+  LOD Server Support, Euphoria Patches and Complementary Unbound r5.10.1, AmbientSounds, CreativeCore, 3D Skin Layers,
+  and smaller updates.
+- Sodium 0.8.13, Sodium Extra and Reese's Sodium Options stay: newer Sodium does not start with the Veil library
+  that Sable carries.
+
 ## 1.1.0
 
 - Limitless Chat: chat messages and commands are no longer cut at 256 characters. Commands take up to 32,500 characters,

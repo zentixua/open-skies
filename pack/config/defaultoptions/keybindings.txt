@@ -161,3 +161,4 @@ key_key.voice_chat_group:key.keyboard.unknown:
 key_key.voice_chat_toggle_recording:key.keyboard.unknown:
 key_key.voice_chat_adjust_volumes:key.keyboard.unknown:
 key_gui.xaero_pac_key_open_menu:key.keyboard.apostrophe:
+key_gui.xaero_pac_key_open_party_screen:key.keyboard.g:ALT
