@@ -33,8 +33,8 @@ both files under fixed names (`releases/latest/download/<name>` always points to
 Numbered releases with a [changelog](../CHANGELOG.md), about once a month, plus fixes for crashes. Each release is a PR
 that updates mods (`packwiz update --all`; pinned mods by hand), bumps `version` in `pack.toml` and adds its
 `CHANGELOG.md` section; CI boots it from scratch before it can be merged and released. Create, Sable, Create
-Aeronautics and Immersive Aircraft are pinned to what Incoming is tested against; Voxy is pinned to the one file Roxy
-loads.
+Aeronautics and Immersive Aircraft are pinned to what Incoming is tested against; Voxy and Roxy are pinned together, Voxy to
+the one file Roxy loads.
 
 ## Settings the pack ships
 
