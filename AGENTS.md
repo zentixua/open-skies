@@ -49,7 +49,8 @@ latest release: packwiz-installer instances and servers read `pack/` from `main`
   added or removed mods) and adds its `CHANGELOG.md` section in the same PR. Merging it releases `v<version>`.
 - **Pins.** Create, Sable, Create Aeronautics and Immersive Aircraft are pinned to the versions Incoming is tested
   against; change them together with Incoming. Voxy and Roxy are pinned together (`packwiz pin`): Roxy loads only
-  `voxy-0.2.16-beta+1.21.11` (Modrinth version `H3w2nVdU`); update it only when Roxy announces another version.
+  `voxy-0.2.16-beta+1.21.11` (Modrinth version `H3w2nVdU`); update both together, only when Roxy announces
+  another version.
   Sodium 0.8.13, Sodium Extra and Reese's Sodium Options are pinned: Sodium 0.8.14+ refuses Veil below 4.5.3, and
   Sable 2.0.6 carries Veil 4.3.2 (the game stops at loading); the addons' newer builds require Sodium 0.8.14+. Unpin
   all three once a Sable release carries Veil 4.5.3 or newer.
