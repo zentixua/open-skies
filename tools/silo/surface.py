@@ -37,15 +37,15 @@ WATER = "minecraft:water"
 CONCRETE = "minecraft:light_gray_concrete"
 RIM = "minecraft:smooth_stone"
 DARK = "minecraft:polished_blackstone"
-PATH = "minecraft:smooth_sandstone"       # S3E09 05: pale beige compacted fine gravel, flush with the lawn
-PATH_DULL = "minecraft:white_terracotta"  # mixed in (3 of 5 columns): smooth sandstone alone read bright cream from the
-                                          # air (13.11 Photon shot); the show's paths are a muted beige-grey
+PATH = "minecraft:brown_mushroom_block[down=false,east=false,north=false,south=false,up=false,west=false]"
+# S3E09 0:51:09, 0:46:36: tan compacted gravel (189, 175, 153), flush with the lawn. The mushroom block's cut face is
+# an even, finely pored tan (202, 171, 121), nearest of 16 blocks compared in sunlight; sandstones go cream, and the
+# earlier mix of white terracotta and smooth sandstone read as a pink chequer from close by.
 
 
 def path_state(x: int, z: int) -> str:
-    """The path block for world column x, z: a stable speckle of white terracotta and smooth sandstone."""
-    h = ((x * 73856093) ^ (z * 19349663)) & 0xFFFF
-    return PATH_DULL if h % 5 < 3 else PATH
+    """The path block for world column x, z."""
+    return PATH
 STEP = "minecraft:smooth_stone_slab[type=bottom,waterlogged=false]"
 
 
