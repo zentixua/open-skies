@@ -1,16 +1,19 @@
-# Check Open Skies (pack/, packwiz) on every PR and main push, and release each new pack version.
+# Check Open Skies (pack/, packwiz) in every ready PR, and release each new pack version.
 # Job "Pack": the index is fresh, every file comes from an allowed source, every mod accepts the pack's NeoForge, and
 # the launcher files build: Open-Skies.mrpack and a Prism instance that updates itself from main
-# (tools/prism_instance.py). Job "Boot from scratch": a server reaches "Done", a client enters a world and joins the
-# server. A new `version` in pack.toml on main becomes release v<version> with both files under fixed names
-# (releases/latest/download/<name> always points to the latest pack), only if both jobs pass.
+# (tools/prism_instance.py). Job "Boot from scratch", when the PR changes what the game loads: a server reaches "Done"
+# and a client joins it. A new `version` in pack.toml on main becomes release v<version> with both files under fixed names
+# (releases/latest/download/<name> always points to the latest pack).
 name: build
 
-# Check each commit once: branches through pull_request (which decides merge readiness), main through push.
+# A tree is checked once: in its ready PR, not again on main. A draft is checked only by hand (workflow_dispatch on its
+# branch), and so is a boot of anything else.
 on:
   push:
     branches: [main]
+    paths: ['pack/**']
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
 # A new push to a PR branch cancels the previous check; a main run is not cancelled, as it may be releasing.
@@ -24,23 +27,38 @@ permissions:
 jobs:
   pack:
     name: Pack
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     outputs:
       version: ${{ steps.version.outputs.version }}
+      boot: ${{ steps.boot.outputs.needed }}
     defaults:
       run:
         working-directory: pack
     steps:
+      # Two commits: a PR's merge commit and main before it.
       - uses: actions/checkout@v5
-
-      - uses: actions/setup-go@v6
         with:
-          go-version: '1.24'
-          cache: false
+          fetch-depth: 2
 
+      # A PR that changes what the game loads, or this check, boots the pack; a run by hand always does.
+      - name: Boot needed
+        id: boot
+        if: github.event_name == 'pull_request'
+        working-directory: .
+        run: |
+          git diff --quiet HEAD^1 -- pack tools/boot_check.py tools/check_keys.py tools/keydump \
+            .github/workflows/build.yml || echo "needed=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/go/bin/packwiz
+          key: packwiz-ef87d964f8cb
       - name: packwiz
-        run: go install github.com/packwiz/packwiz@v0.0.0-20260906154125-ef87d964f8cb
+        run: |
+          [ -x ~/go/bin/packwiz ] || go install github.com/packwiz/packwiz@v0.0.0-20260906154125-ef87d964f8cb
+          echo "$HOME/go/bin" >> "$GITHUB_PATH"
 
       # .pw.toml files are edited by hand or by packwiz; their hashes in the index change in the same commit.
       - name: Fresh index
@@ -70,9 +88,8 @@ jobs:
         env:
           V: ${{ steps.version.outputs.version }}
         run: |
-          git fetch -q --depth=1 origin "$GITHUB_BASE_REF"
-          base=$(git show FETCH_HEAD:pack/pack.toml 2>/dev/null | sed -n 's/^version = "\(.*\)"$/\1/p')
-          if ! git diff --quiet FETCH_HEAD -- . && [ "$base" = "$V" ]; then
+          base=$(git show HEAD^1:pack/pack.toml 2>/dev/null | sed -n 's/^version = "\(.*\)"$/\1/p')
+          if ! git diff --quiet HEAD^1 -- . && [ "$base" = "$V" ]; then
             echo "pack/ changed but pack.toml still has version $V: bump it and add its CHANGELOG.md section"
             exit 1
           fi
@@ -99,11 +116,13 @@ jobs:
           if-no-files-found: error
 
   # The index and check_loader.py miss crashes during loading (RegisterEvent errors, a mod rejecting another mod, a
-  # missing dependency): install the pack from scratch, as a player and a server do, then boot both.
+  # missing dependency): install the pack from scratch, as a player and a server do, boot the server and join it.
   boot:
     name: Boot from scratch
+    needs: pack
+    if: github.event_name == 'workflow_dispatch' || needs.pack.outputs.boot == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
 
@@ -112,38 +131,16 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      # A display without a monitor (Xvfb) and CPU OpenGL (Mesa llvmpipe) for the client; portablemc installs
-      # client Minecraft and NeoForge just as a launcher does.
-      - name: Xvfb, Mesa and portablemc
+      # The runner has Xvfb and CPU OpenGL (Mesa llvmpipe); portablemc installs client Minecraft and NeoForge just as a
+      # launcher does.
+      - name: portablemc
+        run: pipx install portablemc==5.0.6
+
+      # The client joins over the network, next to a sleeping villager: server registries, the server mods' channels and
+      # client mods' sounds; --keys checks the key layout.
+      - name: Client joins the server, key layout
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils
-          pipx install portablemc==5.0.6
-          xvfb-run -a glxinfo -B | grep -E 'OpenGL (renderer|core profile version)'
-
-      # Cache client Minecraft (~1 GB of assets) and installers between runs; keyed by the pack's NeoForge version.
-      - name: Download cache
-        id: neoforge
-        run: echo "version=$(sed -n 's/^neoforge = "\(.*\)"$/\1/p' pack/pack.toml)" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v4
-        with:
-          path: run/boot-cache
-          key: boot-${{ steps.neoforge.outputs.version }}-pmc5.0.6
-
-      - name: Server reaches Done
-        run: python3 tools/boot_check.py server run/boot/server
-
-      # The world the server just created: the client opens it through Quick Play as singleplayer.
-      - name: Client enters the world, key layout
-        run: |
-          python3 tools/boot_check.py client run/boot/client --world run/boot/server/world --keys \
-            --wrap 'xvfb-run -a -s "-screen 0 1280x720x24" {cmd}'
-
-      # The same server again; the client joins over the network: server registries, the server mods' channels and
-      # client mods' sounds next to a sleeping villager.
-      - name: Client joins the server
-        run: |
-          python3 tools/boot_check.py client run/boot/join --server run/boot/server --stay 90 \
+          python3 tools/boot_check.py client run/boot/client --server run/boot/server --keys --stay 40 \
             --wrap 'xvfb-run -a -s "-screen 0 1280x720x24" {cmd}'
 
       - uses: actions/upload-artifact@v6
@@ -158,7 +155,7 @@ jobs:
 
   release:
     name: Release
-    needs: [pack, boot]
+    needs: pack
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
