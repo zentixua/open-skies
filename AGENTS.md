@@ -18,11 +18,11 @@ CHANGELOG.md             ← one "## <version>" section per release; the GitHub 
 tools/check_sources.py   ← every file is on the Modrinth CDN or an allowed source with its license; excluded projects
                            stay out; valid sides
 tools/check_loader.py    ← every mod (including nested jars) accepts the NeoForge version in pack.toml
-tools/boot_check.py      ← the pack boots from scratch: server to "Done", client into a world and onto the server
+tools/boot_check.py      ← the pack boots from scratch: server to "Done", client onto it (into a singleplayer world by hand)
 tools/check_keys.py      ← the key layout covers every registered key, no two actions fire on one key (keydump/)
 tools/prism_instance.py  ← Prism instance that installs pack/ from main before every launch (Open-Skies.zip)
 tools/release_notes.py   ← release notes for the current version from CHANGELOG.md
-.github/workflows/build.yml ← CI on every PR and main push; a new version on main becomes release v<version>
+.github/workflows/build.yml ← CI on every ready PR; a new version on main becomes release v<version>
 docs/                    ← keys.md (key layout), pack-makers.md (build, shipped settings, template), store/
                            (Modrinth and CurseForge kit, license verdicts), media/ (icon, banner, gallery, the scripts
                            that draw them)
@@ -65,6 +65,10 @@ latest release: packwiz-installer instances and servers read `pack/` from `main`
   non-commercial use (README, "Licenses and credits"): the pack is never monetised. Store pages use only in-game
   frames (Modrinth rule 6.2 forbids images "created or derived from generative AI output"); the code-drawn pixel icon
   and wordmark, written with AI assistance, stay on GitHub.
+- **CI** takes as long as at other projects: under a minute for an ordinary PR. "Boot from scratch" (about 5 minutes) runs
+  only when a PR changes `pack/` or the check itself; a skipped check counts as green. A draft is not checked (ask: run
+  `build` by hand on its branch), and a merged tree is not checked again on `main`, so bring a PR that changes `pack/` up
+  to date with `main` before merging it. A new check that takes minutes does not go into every PR.
 - **Merging.** A PR merges after green CI and one review by someone (or a model) who did not write it. Only serious
   errors (wrong behaviour, a crash) block.
 
@@ -76,7 +80,7 @@ cd pack && packwiz update --all           # monthly release; pinned mods stay
 cd pack && packwiz modrinth add <slug>    # a new mod (then check its side and README)
 cd pack && packwiz refresh                # the index with hashes, in the same commit (CI checks it)
 python3 tools/check_sources.py && python3 tools/check_loader.py pack
-python3 tools/boot_check.py server run/boot/server   # and `client` (see the script header)
+python3 tools/boot_check.py client run/boot/client --server run/boot/server --keys   # see the script header
 ```
 
 ## Pitfalls

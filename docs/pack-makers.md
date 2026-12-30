@@ -11,16 +11,16 @@ pack/                    ← the pack: pack.toml (game and NeoForge versions, pa
                            into the game as is)
 CHANGELOG.md             ← one "## <version>" section per release; the GitHub release notes come from it
 tools/                   ← checks and launcher files (below)
-.github/workflows/build.yml ← CI on every PR and main push; a new version on main becomes release v<version>
+.github/workflows/build.yml ← CI on every ready PR; a new version on main becomes release v<version>
 docs/                    ← this page, the key list, the store kit and the images
 ```
 
 The pack is a [packwiz](https://packwiz.infra.link/) pack in `pack/`, not the repository root, so repository files stay
 out of the index and the game. Every mod is linked from its official source (the Modrinth CDN, or an allowed source
-with its license), never bundled. CI checks every PR:
+with its license), never bundled. CI checks every PR that is not a draft:
 - the index is fresh, every file comes from an allowed source with valid sides (`tools/check_sources.py`), and every
   mod (including nested jars) accepts the NeoForge version in `pack.toml` (`tools/check_loader.py`);
-- a server reaches "Done" and a client enters a world and joins the server, both installed from scratch
+- if the PR changes `pack/`, a server reaches "Done" and a client joins it, both installed from scratch
   (`tools/boot_check.py`, which also runs locally; CI has no GPU, so Voxy's and shaders' rendering is not part of it);
 - the launcher files build: `Open-Skies.mrpack` and the auto-updating Prism instance `Open-Skies.zip`
   (`tools/prism_instance.py`).
