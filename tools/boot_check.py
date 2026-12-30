@@ -67,7 +67,8 @@ DONE = re.compile(r"\]: Done \([0-9.]+s\)!")
 JOINED = re.compile(r"\]: (\S+) joined the game")
 LEFT = re.compile(r"\]: \S+ lost connection: (.*)")
 # "Unreported exception thrown!": client crash outside the main loop (another thread); the report comes later.
-FAILED = re.compile(r"Mod loading has failed|Loading errors encountered|Preparing crash report|"
+FAILED = re.compile(r"Mod loading has failed|Loading errors encountered|Preparing crash report|Crash report saved to|"
+                    r"Missing or unsupported mandatory dependencies|"
                     r"Failed to start the minecraft server|Unreported exception thrown!")
 
 
