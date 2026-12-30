@@ -189,8 +189,8 @@ setup first if the game crashes on a weaker PC.
 
 ## For pack makers
 
-Open Skies is built in the open with [packwiz](https://packwiz.infra.link/) and checked by CI on every change: a server
-and a client install it from scratch and the client joins the server. How it is built, the settings it ships, and how
+Open Skies is built in the open with [packwiz](https://packwiz.infra.link/) and checked by CI: on every change of the pack a
+server and a client install it from scratch and the client joins the server. How it is built, the settings it ships, and how
 to fork it as a template for your own pack: [docs/pack-makers.md](docs/pack-makers.md).
 
 ## Licenses and credits

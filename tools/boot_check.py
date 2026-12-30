@@ -79,7 +79,15 @@ def java():
     return exe
 
 
+DOWNLOADING = threading.Lock()  # The server and the client are installed at once and share the cache.
+
+
 def download(url, dest) -> str:
+    with DOWNLOADING:
+        return download_new(url, dest)
+
+
+def download_new(url, dest) -> str:
     if os.path.isfile(dest):
         return dest
     os.makedirs(os.path.dirname(dest), exist_ok=True)
