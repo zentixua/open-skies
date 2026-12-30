@@ -182,10 +182,16 @@ def report(dest, log):
                 print(f"==== {name}\n" + f.read()[:12000])
 
 
-def wait_for(proc, log, pattern, timeout):
-    """Wait for pattern in the log while the process is alive; None on exit, timeout or loading failure."""
+def wait_for(proc, log, pattern, timeout, own_log=None):
+    """Wait for pattern in the log while the process is alive; None on exit, timeout or loading failure.
+
+    own_log is the process's own log when the pattern appears in another one (a client joining the server)."""
     end = time.monotonic() + timeout
     while time.monotonic() < end:
+        if own_log and os.path.isfile(own_log):
+            with open(own_log, errors="replace") as f:
+                if FAILED.search(f.read()):
+                    return None
         if os.path.isfile(log):
             with open(log, errors="replace") as f:
                 text = f.read()
@@ -349,7 +355,7 @@ def client(a):
                                     start_new_session=True)
         try:
             # Joining appears in the world host's log: the client in singleplayer, otherwise the server.
-            joined = wait_for(proc, server_log or log, JOINED, a.timeout)
+            joined = wait_for(proc, server_log or log, JOINED, a.timeout, log)
             if not joined:
                 stop_group(proc)
                 report(dest, log)
